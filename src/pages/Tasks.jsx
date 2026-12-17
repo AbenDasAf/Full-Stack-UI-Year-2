@@ -1,9 +1,15 @@
-function Tasks() {
+import React from 'react';
+import TaskPage from '../Components/TaskPage';
+
+function Task() {
+
     return (
-        <div>
-            <h1>My Tasks</h1>
+        <div className="task-container">
+
+            <TaskPage />
+
         </div>
     );
 }
 
-export default Tasks;
+export default Task;
