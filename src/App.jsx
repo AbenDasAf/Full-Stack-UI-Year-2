@@ -1,8 +1,8 @@
 import React from 'react';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Profile from './pages/Profile';
-import Task from './pages/Task';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import Profile from './pages/Profile.jsx';
+import Task from './pages/Tasks.jsx';
 
 function App() {
 
