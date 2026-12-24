@@ -1,43 +1,45 @@
 import React, { useState } from 'react';
 import TaskForm from './TaskForm';
 import TaskList from './TaskList';
+import { useApp } from '../context/AppContext';
 
 function TaskPage() {
 
-    const [tasks, setTasks] = useState([]);
+    const { tasks, addNewTask, editTask, removeTask } = useApp();
+
     const [editingTask, setEditingTask] = useState(null);
 
-    // Add a new task
+
     const handleAddTask = (newTask) => {
-        setTasks([...tasks, newTask]);
+        addNewTask(newTask);
     };
 
-    // Edit an existing task
+
     const handleEditTask = (task) => {
         setEditingTask(task);
     };
 
-    // Update a task
-    const handleUpdateTask = (updatedTask) => {
-        setTasks(tasks.map((task) =>
-            task.id === updatedTask.id ? updatedTask : task
-        ));
 
+    const handleUpdateTask = (updatedTask) => {
+        editTask(updatedTask.id, updatedTask);
         setEditingTask(null);
     };
 
-    // Delete a task
+
     const handleDeleteTask = (id) => {
-        setTasks(tasks.filter((task) => task.id !== id));
+        removeTask(id);
     };
 
-    // Complete or uncomplete a task
+
     const handleToggleComplete = (id) => {
-        setTasks(tasks.map((task) =>
-            task.id === id
-                ? { ...task, completed: !task.completed }
-                : task
-        ));
+        const task = tasks.find(task => task.id === id);
+
+        if (task) {
+            editTask(id, {
+                ...task,
+                completed: !task.completed
+            });
+        }
     };
 
     return (

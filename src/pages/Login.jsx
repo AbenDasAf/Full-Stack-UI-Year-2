@@ -1,41 +1,48 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 function Login() {
-
-    const [email, setEmail] = useState('');
+    const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
+    const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (!email.trim() || !password.trim()) {
+        if (!username.trim() || !password.trim()) {
             setError('Please fill in all fields');
             return;
         }
 
         setError('');
+        setIsSubmitting(true);
 
-        // Temporary login until authentication is connected
-        navigate('/tasks');
+        try {
+            await login(username, password);
+            navigate('/my-tasks');
+        } catch (err) {
+            setError(err.response?.data?.message || 'Invalid username or password');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
         <div className="login-page">
-
             <h1>Login</h1>
 
             <form onSubmit={handleSubmit}>
-
-                <label>Email</label>
+                <label>Username</label>
                 <input
-                    type="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    type="text"
+                    placeholder="Enter your username (e.g., emilys)"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
                 />
 
                 <label>Password</label>
@@ -48,17 +55,15 @@ function Login() {
 
                 {error && <p className="error">{error}</p>}
 
-                <button type="submit">
-                    Login
+                <button type="submit" disabled={isSubmitting}>
+                    {isSubmitting ? 'Logging in...' : 'Login'}
                 </button>
-
             </form>
 
             <p>
                 Don't have an account?
                 <Link to="/register"> Register</Link>
             </p>
-
         </div>
     );
 }
