@@ -53,3 +53,14 @@ export const getCurrentUser = async () => {
   const response = await apiClient.get("/auth/me");
   return response.data;
 };
+
+// POST https://dummyjson.com
+export const registerUser = async (userData) => {
+  const response = await apiClient.post("/users/add", userData);
+  return response.data;
+};
+
+
+
+
+
