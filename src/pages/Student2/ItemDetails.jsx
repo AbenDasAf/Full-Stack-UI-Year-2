@@ -6,7 +6,8 @@ export default function ItemDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-const { data: item, loading, error } = useFetch(`https://dummyjson.com{id}`);
+const { data: item, loading, error } = useFetch("https://dummyjson.com" + "/todos/" + id);
+
 
 
 
